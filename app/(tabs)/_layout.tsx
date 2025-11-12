@@ -1,57 +1,71 @@
-import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Tabs } from "expo-router";
+import {
+  BookOpen,
+  Brain,
+  FolderKanban,
+  Home,
+  Mail,
+  User,
+} from "lucide-react-native";
+import React from "react";
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
-
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
-function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
-  color: string;
-}) {
-  return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
-}
+// Você pode ajustar as cores aqui
+const corAtiva = "#6366F1"; // Um tom de roxo/azul
+const corInativa = "#9CA3AF"; // Um tom de cinza
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
+        tabBarActiveTintColor: corAtiva,
+        tabBarInactiveTintColor: corInativa,
+        headerShown: false, // Esconde o header padrão em todas as telas
+        tabBarStyle: {
+          backgroundColor: "#111827", // Fundo escuro para a barra
+          borderTopColor: "#374151", // Linha sutil no topo
+        },
+      }}
+    >
       <Tabs.Screen
-        name="index"
+        name="index" // Esta é a tela Home
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable>
-                {({ pressed }) => (
-                  <FontAwesome
-                    name="info-circle"
-                    size={25}
-                    color={Colors[colorScheme ?? 'light'].text}
-                    style={{ marginRight: 15, opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
+          title: "Início",
+          tabBarIcon: ({ color }) => <Home color={color} size={24} />,
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="sobre"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
+          title: "Sobre",
+          tabBarIcon: ({ color }) => <User color={color} size={24} />,
+        }}
+      />
+      <Tabs.Screen
+        name="formacao"
+        options={{
+          title: "Formação",
+          tabBarIcon: ({ color }) => <BookOpen color={color} size={24} />,
+        }}
+      />
+      <Tabs.Screen
+        name="habilidades"
+        options={{
+          title: "Habilidades",
+          tabBarIcon: ({ color }) => <Brain color={color} size={24} />,
+        }}
+      />
+      <Tabs.Screen
+        name="projetos"
+        options={{
+          title: "Projetos",
+          tabBarIcon: ({ color }) => <FolderKanban color={color} size={24} />,
+        }}
+      />
+      <Tabs.Screen
+        name="contato"
+        options={{
+          title: "Contato",
+          tabBarIcon: ({ color }) => <Mail color={color} size={24} />,
         }}
       />
     </Tabs>
